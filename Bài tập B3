@@ -1,0 +1,20 @@
+def tinh_bmi(can_nang, chieu_cao, don_vi_chieu_cao='m'):
+    if don_vi_chieu_cao == 'cm':
+        chieu_cao = chieu_cao / 100
+
+    bmi = can_nang / (chieu_cao ** 2)
+
+    if bmi < 18.5:
+        phan_loai = 'Gay'
+    elif bmi < 25:
+        phan_loai = 'Binh thuong'
+    elif bmi < 30:
+        phan_loai = 'Thua can'
+    else:
+        phan_loai = 'Beo phi'
+
+    return (round(bmi, 2), phan_loai)
+
+
+print(tinh_bmi(65, 1.7))
+print(tinh_bmi(65, 170, 'cm'))
